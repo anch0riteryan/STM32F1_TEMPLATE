@@ -12,10 +12,11 @@
 
 */
 
-#include <stm32f10x.h>
+#include <stm32f1xx.h>
+#include <stm32f1xx_hal.h>
 #include <user.h>
 
-#ifdef _USE_FREERTOS
+#ifdef USE_FREERTOS
 
 #include <FreeRTOS.h>
 #include <croutine.h>
@@ -26,7 +27,7 @@
 
 int main (void ) {
 
-	vTaskStartScheduler ();
+	//vTaskStartScheduler ();
 
 	while (1) {
 		//

@@ -4,7 +4,7 @@
 
 /* Here is a good place to include header files that are required across
    your application. */
-#include <stm32f10x.h>
+#include <stm32f1xx.h>
 
 #define vPortSVCHandler        SVC_Handler
 #define xPortPendSVHandler     PendSV_Handler
