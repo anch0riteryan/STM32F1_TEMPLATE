@@ -1,5 +1,2 @@
-#include <user.h>
+#include <app.h>
 
-void init_clock () {
-	//
-}

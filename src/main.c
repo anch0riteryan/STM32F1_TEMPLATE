@@ -11,24 +11,25 @@
 	768 KB、1 MB		STM32F10X_XL	F103RF / F103RG, F103VF / F103VG, F103ZF / F103ZG				XL-density；SRAM ≈ 96 KB
 
 */
-
+#include <app.h>
 #include <stm32f1xx.h>
 #include <stm32f1xx_hal.h>
-#include <user.h>
 
 #ifdef USE_FREERTOS
-
 #include <FreeRTOS.h>
 #include <croutine.h>
 #include <task.h>
+#include <queue.h>
 #include <timers.h>
-
 #endif
 
 int main (void ) {
 
-	//vTaskStartScheduler ();
+	/*
+	create FreeRTOS tasks here
+	*/
 
+	vTaskStartScheduler ();
 	while (1) {
 		//
 	}

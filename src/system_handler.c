@@ -1,3 +1,4 @@
+#include <app.h>
 #include <stm32f1xx.h>
 
 void HardFault_Handler () {
@@ -6,13 +7,8 @@ void HardFault_Handler () {
 
 #ifndef USE_FREERTOS
 
-void SVC_Handler () {
-}
-
-void PendSV_Handler () {
-}
-
-void SysTick_Handler () {
-}
+void SVC_Handler () {}
+void PendSV_Handler () {}
+void SysTick_Handler () {}
 
 #endif

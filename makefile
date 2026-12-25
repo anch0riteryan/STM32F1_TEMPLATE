@@ -1,25 +1,26 @@
-APP_NAME := STM32F1-TEMPLATE
+APP_NAME := STM32F1_TEMPLATE
 
 TOOLCHAIN := arm-none-eabi
 CC := $(TOOLCHAIN)-gcc
 AS := $(TOOLCHAIN)-as
 
-USE_FREERTOS := false
+USE_FREERTOS := true
 
 # CMSIS
-CMSIS_PATH   := ./../../../CMSIS_6/CMSIS
-CHIPSET_PATH := ./../../STM32CubeF1/Drivers/CMSIS/Device/ST/STM32F1xx
+CMSIS_PATH   := ./../../CMSIS_6/CMSIS
+
+CHIPSET_PATH := ./../../st_dev_pack/STM32CubeF1/Drivers/CMSIS/Device/ST/STM32F1xx
 STARTUP_PATH := $(CHIPSET_PATH)/Source/Templates/gcc
 SYSTEM_PATH  := $(CHIPSET_PATH)/Source/Templates
-HAL_PATH     := ./../../STM32CubeF1/Drivers/STM32F1xx_HAL_Driver
+HAL_PATH     := ./../../st_dev_pack/STM32CubeF1/Drivers/STM32F1xx_HAL_Driver
 
-LD_PATH      := ./../../STM32F1_LD
+LD_PATH      := ./../../st_dev_pack/STM32F1_LD
 
 # ARM_MATH support
-CMSIS_DSP_PATH := ./../../../CMSIS-DSP
+CMSIS_DSP_PATH := ./../../CMSIS-DSP
 
 # FreeRTOS kernel path
-FREERTOS_PATH := ./../../../FreeRTOSv202406.01-LTS/FreeRTOS-LTS/FreeRTOS/FreeRTOS-Kernel
+FREERTOS_PATH := ./../../FreeRTOS-LTS/FreeRTOS/FreeRTOS-Kernel
 
 # apps source folder
 SRC_PATH := ./src
@@ -27,11 +28,11 @@ INC_PATH := ./inc
 OBJ_PATH := ./obj
 LIB_PATH := ./../../libs
 
-# ARM CORTEX-M0+ CMSIS startup_stm32f10x.s file
+# ARM CORTEX-M3 CMSIS startup_stm32f10x.s file
 startup_src += $(wildcard $(STARTUP_PATH)/startup_stm32f103xb.s)
 startup_obj += $(patsubst $(STARTUP_PATH)/%.s, $(OBJ_PATH)/cmsis/%.o, $(startup_src))
 
-# ARM CORTEX-M0+ CMSIS system_stm32f10x.c file
+# ARM CORTEX-M3 CMSIS system_stm32f10x.c file
 system_src += $(wildcard $(SYSTEM_PATH)/system_stm32f1xx.c)
 system_obj += $(patsubst $(SYSTEM_PATH)/%.c, $(OBJ_PATH)/cmsis/%.o, $(system_src))
 
@@ -67,26 +68,26 @@ headers += $(shell find $(INC_PATH) -name *.h)
 headers += $(shell find $(SRC_PATH) -name *.h)
 src := $(shell find $(SRC_PATH) -name *.c)
 obj += $(patsubst $(SRC_PATH)/%.c, $(OBJ_PATH)/%.o, $(src))
+
 APP_INC := $(foreach \
 	inc,\
 	$(sort $(dir $(src)) $(dir $(headers))),\
 	-I$(inc)\
 )
 
-linker_script := $(LD_PATH)/STM32F103C8T6_FLASH.ld
+linker_script := $(LD_PATH)/STM32F103XB_FLASH.ld
 specs := --specs=nosys.specs
 mcu := -mcpu=cortex-m3 -mfloat-abi=soft -mthumb -std=gnu2x
 debug := -g -gdwarf-4 -O0
-
 
 CFLAGS += $(mcu) $(specs)
 CFLAGS += -DSTM32F103xB
 CFLAGS += -DARM_MATH_CM3
 CFLAGS += \
 	-I$(CMSIS_PATH)/Core/Include \
-	-I$(CHIPSET_PATH)/Include \
 	-I$(CMSIS_DSP_PATH)/Include \
 	-I$(CMSIS_DSP_PATH)/PrivateInclude \
+	-I$(CHIPSET_PATH)/Include \
 	-I$(HAL_PATH)/Inc \
 	-I$(FREERTOS_PATH)/include \
 	-I$(FREERTOS_PATH)/portable/GCC/ARM_CM3 \
@@ -140,10 +141,10 @@ clean:
 	rm ./$(APP_NAME).map
 
 dump_info:
-	@echo "-----------------------"
-	@echo "---- ARM Cortex-M3 ----"
-	@echo "----    STM32F1    ----"
-	@echo "-----------------------"
+	@echo "---------------------------"
+	@echo "---- ARM Cortex-M3 SDK ----"
+	@echo "----      STM32F1      ----"
+	@echo "---------------------------"
 
 path := $(dir $(objs))
 check_obj_path:
